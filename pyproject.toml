@@ -1,0 +1,12 @@
+[project]
+name = "gui-customtkinter"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13.9"
+dependencies = [
+    "customtkinter>=5.2.2",
+    "pillow>=12.0.0",
+    "watch>=0.2.7",
+    "watchfiles>=1.1.1",
+]
