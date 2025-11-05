@@ -3,7 +3,7 @@ from src.config import get_config
 
 
 def create_app() -> ctk.CTk:
-    from src.pages import create_home_page, create_settings_page, create_about_page
+    from src.pages import create_home_page, create_settings_page, create_about_page, create_expense_tracker_page
 
     # Load configuration
     config = get_config()
@@ -100,6 +100,7 @@ def create_app() -> ctk.CTk:
 
     # Create page frames from separated files
     home_page = create_home_page(content_frame, label_font)
+    expense_tracker_page = create_expense_tracker_page(content_frame, label_font, button_font)
     settings_page = create_settings_page(content_frame, font_size_var, on_font_change)
     about_page = create_about_page(content_frame, app, label_font, button_font)
 
@@ -107,6 +108,7 @@ def create_app() -> ctk.CTk:
     def show_page(page: ctk.CTkFrame) -> None:
         # Hide all pages
         home_page.pack_forget()
+        expense_tracker_page.pack_forget()
         settings_page.pack_forget()
         about_page.pack_forget()
 
@@ -122,6 +124,15 @@ def create_app() -> ctk.CTk:
         command=lambda: show_page(home_page)
     )
     home_button.pack(pady=10, padx=20, fill="x")
+
+    expense_button = ctk.CTkButton(
+        sidebar,
+        text="💰 บันทึกค่าใช้จ่าย",
+        font=button_font,
+        corner_radius=0,
+        command=lambda: show_page(expense_tracker_page)
+    )
+    expense_button.pack(pady=10, padx=20, fill="x")
 
     settings_button = ctk.CTkButton(
         sidebar,
